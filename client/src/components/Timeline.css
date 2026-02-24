@@ -1,0 +1,2 @@
+/* Overwritten to forward to index.css to avoid conflicts */
+@import '../index.css';

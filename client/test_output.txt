@@ -1,0 +1,30 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90mC:/Users/Admin/Desktop/redactor/client[39m
+
+ [31m❯[39m src/store/timelineStore.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 8[2mms[22m[39m
+     [32m✓[39m adds video with audio as two separate clips[32m 2[2mms[22m[39m
+[31m     [31m×[31m moves linked audio clip when video clip is moved[39m[32m 4[2mms[22m[39m
+     [32m✓[39m splits a clip correctly[32m 0[2mms[22m[39m
+     [32m✓[39m does not split outside clip bounds[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 12:32:01
+[2m   Duration [22m 261ms[2m (transform 36ms, setup 0ms, import 101ms, tests 8ms, environment 0ms)[22m
+
+npm warn Unknown user config "python". This will stop working in the next major version of npm.
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/store/timelineStore.test.ts[2m > [22mtimelineStore[2m > [22mmoves linked audio clip when video clip is moved
+[31m[1mAssertionError[22m: expected undefined to be defined[39m
+[36m [2m❯[22m src/store/timelineStore.test.ts:[2m58:27[22m[39m
+    [90m 56| [39m
+    [90m 57| [39m        [34mexpect[39m(videoClip)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m 58| [39m        [34mexpect[39m(audioClip)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m   | [39m                          [31m^[39m
+    [90m 59| [39m
+    [90m 60| [39m        [35mif[39m (videoClip [33m&&[39m audioClip) {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+

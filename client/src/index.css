@@ -1,0 +1,361 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg-main: #0a1114;
+  --bg-timeline: #0e1518;
+  --bg-track: #151d21;
+
+  --text-muted: #6f8087;
+  --text-main: #d0d8db;
+  --text-light: #ffffff;
+
+  --playhead: #a4f233;
+
+  --clip-video: transparent;
+  --clip-audio: transparent;
+
+  --border-color: #1e292e;
+  --primary-blue: #0078d4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.app-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-main);
+}
+
+.app-header {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.app-header h1 {
+  display: none;
+  /* Hide for true match to reference */
+}
+
+/* Toolbar styling */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.toolbar-group+.toolbar-group::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 16px;
+  background: #2a353a;
+  margin: 0 4px;
+}
+
+.highlight-group {
+  border: 1px solid transparent;
+}
+
+/* Replicate the red box perfectly */
+.red-box-highlight {
+  border: 2px solid #e74c3c;
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  padding: 6px;
+  transition: all 0.2s;
+}
+
+.icon-btn:hover,
+.icon-btn.active {
+  color: var(--text-light);
+}
+
+.text-btn {
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  color: var(--text-light);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.playback-group {
+  gap: 16px;
+  justify-content: flex-end;
+}
+
+.playback-group::before {
+  display: none;
+}
+
+.time-display {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  margin-left: 10px;
+}
+
+.time-display .muted {
+  color: var(--text-muted);
+}
+
+.tooltip-container {
+  position: relative;
+  display: flex;
+}
+
+.tooltip {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1b262b;
+  color: #fff;
+  border: 1px solid #2a353a;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 100;
+}
+
+.tooltip-container:hover .tooltip {
+  opacity: 1;
+}
+
+/* Ranges */
+.volume-dots {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  height: 16px;
+}
+
+.vol-dot {
+  width: 2px;
+  background: var(--text-muted);
+  border-radius: 1px;
+}
+
+.vol-dot.active {
+  background: var(--text-light);
+}
+
+.zoom-line {
+  width: 60px;
+  height: 2px;
+  background: #2a353a;
+  position: relative;
+  margin: 0 4px;
+}
+
+.zoom-handle {
+  width: 3px;
+  height: 10px;
+  background: var(--text-light);
+  position: absolute;
+  top: -4px;
+  left: 30%;
+}
+
+/* Timeline Container */
+.timeline-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  background: var(--bg-timeline);
+  padding-top: 20px;
+}
+
+.time-ruler {
+  height: 30px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.ruler-mark {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.ruler-dot {
+  width: 3px;
+  height: 3px;
+  background: #2a353a;
+  border-radius: 50%;
+  position: absolute;
+  top: 13px;
+  transform: translateX(-50%);
+}
+
+.playhead {
+  position: absolute;
+  top: -10px;
+  height: 1000px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.playhead-head {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 10px solid var(--playhead);
+  transform: translateX(-6px);
+}
+
+.playhead-line {
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background-color: var(--playhead);
+  height: 100%;
+}
+
+.tracks-list {
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+  position: relative;
+}
+
+.track-container {
+  display: flex;
+  height: 70px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.track-header {
+  width: 60px;
+  min-width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  color: var(--text-muted);
+}
+
+.track {
+  flex: 1;
+  background: var(--bg-track);
+  position: relative;
+  border-radius: 6px;
+  margin-right: 20px;
+  border: 1px solid #1c262b;
+}
+
+.track.drag-over {
+  border-color: var(--primary-blue);
+  background: #1b262b;
+}
+
+.clip {
+  position: absolute;
+  top: 4px;
+  height: 60px;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+  border: 1px solid transparent;
+}
+
+.clip.clip-audio {
+  height: 50px;
+  top: 9px;
+  border: 1px solid #233138;
+}
+
+/* We render audio as waveform via SVG background ideally, but we'll simulate it for now */
+.clip.cursor-scissors {
+  cursor: crosshair;
+}
+
+.clip.selected {
+  border: 1px solid var(--text-light);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+  z-index: 2;
+}
+
+.clip-content {
+  display: none;
+  /* remove text to look cleanly like the mock */
+}
+
+/* Audio waveform visually */
+.audio-waveform {
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg,
+      var(--playhead) 0px,
+      var(--playhead) 2px,
+      transparent 2px,
+      transparent 4px);
+  opacity: 0.8;
+  mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+}
